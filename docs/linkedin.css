@@ -1,0 +1,12 @@
+/* Latest LinkedIn posts (bottom of page). Data: data/linkedin-posts.json */
+.posts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}
+.post-card{display:flex;flex-direction:column;background:#141414;border:1px solid #3a3a3a;border-top:4px solid #8ab4f8;border-radius:6px;color:#f2ede4;text-decoration:none;overflow:hidden;transition:border-color .2s ease}
+.post-card:hover{border-color:#8ab4f8}
+.post-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 30%;filter:brightness(.88) contrast(1.05)}
+.post-body{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.1rem}
+.post-date{font-style:italic;font-size:.9rem;color:#a39d92}
+.post-text{margin:.4rem 0 1rem;font-size:1rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+.post-link{margin-top:auto;color:#8ab4f8;font-style:italic;text-decoration:underline;text-underline-offset:4px;font-size:.95rem}
+.posts-more{text-align:center;margin:1.5rem 0 0}
+.posts-more a{color:#8ab4f8;font-style:italic;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:768px){.posts-grid{grid-template-columns:1fr}.post-text{-webkit-line-clamp:4}}

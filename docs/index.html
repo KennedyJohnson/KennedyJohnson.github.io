@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,400&family=DM+Serif+Display&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="styles.css?v=53">
+  <link rel="stylesheet" href="linkedin.css?v=1">
 </head>
 <body>
   <header class="site-header">
@@ -115,6 +116,12 @@
       </ul>
     </section>
 
+    <section id="posts" hidden>
+      <h2>Recent Posts</h2>
+      <div class="posts-grid" id="posts-grid"></div>
+      <p class="posts-more"><a href="https://www.linkedin.com/in/kennedy-ken-johnson/recent-activity/all/" target="_blank" rel="noopener">See all my posts on LinkedIn</a></p>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -152,6 +159,7 @@
       clips.forEach((v) => { v.muted = true; io.observe(v); });
     }
   </script>
+<script src="linkedin.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d8de94c97044ab3a52df3918fc58f61"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
