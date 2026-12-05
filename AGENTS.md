@@ -1,16 +1,22 @@
 # KennedyJohnson.github.io
 
-Personal portfolio. Hand-written static site in `docs/` (`index.html`, `styles.css`, `images/`, `videos/`, résumé + capstone PDFs), served by GitHub Pages at https://kennedyjohnson.github.io. Each project card links to a live site + repo; other projects are separate repos under `C:\Users\Ken\Documents\Github\`.
+Personal portfolio: hand-written static HTML/CSS in `docs/` (`index.html`, `styles.css`, `images/`, `videos/`, résumé + capstone PDFs). No build step. Each project card links to a live site + repo; those projects are separate repos under `~/Documents/Github/`.
 
-## Automation
-- `.github/workflows/health.yml` - weekly (Sun 14:00 UTC): `.github/scripts/health.py` checks every live project loads and its data-freshness file is within limits (the `CHECKS` table there - add new projects to it), plus lychee link check of `docs/index.html`. Failure opens a `stale-data` issue. Keepalive job keeps the cron enabled.
-- `dependabot.yml` - monthly GitHub Actions updates.
+## Commands
+- Preview: `cd ~/Documents/Github/KennedyJohnson.github.io && python3 -m http.server 8000 -d docs` → http://localhost:8000
+- Mobile check (before and after every `docs/` change): `cd ~/Documents/Github/KennedyJohnson.github.io && mobile-check docs`, then open the phone screenshot it names and crop a card to check text in images is readable.
+- Résumé: edit `resume/Kennedy_Johnson_Resume.tex`, then `cd ~/Documents/Github/KennedyJohnson.github.io/resume && latexmk -pdf Kennedy_Johnson_Resume.tex && cp Kennedy_Johnson_Resume.pdf ../docs/` (build files are gitignored).
+- Tests: none. `.github/scripts/health.py` checks the live sites (needs network + `certifi`).
+- Deploy: push to main (Pages serves `main` `/docs`).
 
-## Before changing the site
-- Check mobile every time, not just desktop. Before and after any change to `docs/`, load the page at 375px wide (browser pane `resize_window` mobile preset, or playwright 360px @2x), confirm no horizontal scroll (`documentElement.scrollWidth <= innerWidth`) and that text in images is readable.
-- Screenshots that are wide two-panel images (`*-wide.webp`) need a narrow single-column variant (`*-mobile.webp`) served via `<picture>` with `media="(max-width:600px)"`. Render mobile variants at 360px CSS width @2x so text stays legible.
-- Bump the `styles.css?v=N` and image `?v=N` cache-busters when changing them.
+## Rules
+- Edit together: `styles.css` change → bump `styles.css?v=N` in `index.html`; replaced image/video → bump its `?v=N`; a `*-wide.webp` needs a `*-mobile.webp` in the same `<picture>` (`media="(max-width:600px)"`), rendered at 360px CSS width @2x so text stays legible.
+- Card numbers are copied exactly from each project's README/live site, and kept in sync with the profile README (`~/Documents/Github/KennedyJohnson/README.md`).
+- New project: add it to `CHECKS` in `.github/scripts/health.py`.
+- Committed by bots: `docs/data/analytics.json` (weekly `analytics.yml`). `git pull --rebase` first.
+- Automation: `health.yml` (weekly) runs `health.py` (each live site loads, data files fresh) + lychee link check; failure opens a `stale-data` issue.
+- Secrets: none locally. `CF_API_TOKEN` is a GitHub Actions secret used only by `analytics.yml`.
+- Custom domain: decided 2026-11-01 to stay on `kennedyjohnson.github.io` (a lapsed domain would break every résumé/LinkedIn link).
+- If revisited: buy it, add `docs/CNAME`, point DNS at Pages, enable "Enforce HTTPS", then update `health.py` checks and résumé links.
 
-## Custom domain (decided 2026-11-01: not now)
-- Staying on `kennedyjohnson.github.io`. Considered `kenjohnson.org` (~$10/yr at Cloudflare) and skipped it: little benefit for a data engineering portfolio, and an ongoing renewal to keep up (a lapsed domain breaks every résumé/LinkedIn link and can be bought by someone else).
-- If revisited: buy it, add a `docs/CNAME` with the domain, point DNS at GitHub Pages, turn on "Enforce HTTPS". The old `github.io` links forward to the new domain automatically. Update the `health.yml` checks and résumé links after.
+Done when: `mobile-check docs` passes, screenshot text is readable, cache-busters are bumped, and links in changed cards open the right live site/repo.
