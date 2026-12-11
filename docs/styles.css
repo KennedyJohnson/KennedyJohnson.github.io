@@ -182,7 +182,6 @@ h2{
 img.card-img{display:block;background:#141414}
 video.card-img{display:block;aspect-ratio:1200/750;object-fit:cover;background:#141414}
 video.card-img.baked{filter:none}
-video.card-img.cube{aspect-ratio:1020/1104;width:auto;max-width:100%;height:min(620px,80vh);margin-left:auto;margin-right:auto;object-fit:contain;background:transparent}
 video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:min(640px,80vh);margin-left:auto;margin-right:auto;object-fit:contain;background:transparent}
 
 /* Sub-project inside a card: text above a wide screenshot */
@@ -233,8 +232,8 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
 
 @media (min-width:769px){
   /* non-featured cards: the demo video fills the rest of the card */
-  .projects-grid>.card:not(.featured){display:flex;flex-direction:column}
-  .projects-grid>.card:not(.featured) video.card-img{flex:1 1 auto;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:left top}
+  .projects-grid>.card:not(.featured):not(:has(.cube)){display:flex;flex-direction:column}
+  .projects-grid>.card:not(.featured):not(:has(.cube)) video.card-img{flex:1 1 auto;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:center}
 }
 
 @media (max-width:768px){
@@ -262,7 +261,7 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
   .projects-grid{grid-template-columns:1fr}
   .card h3{font-size:1.4rem}
 
-  video.card-img:not(.portrait){object-position:left top;aspect-ratio:4/3}
+  video.card-img:not(.portrait):not(.cube){object-position:center;aspect-ratio:4/3}
 
   .site-footer .container{
     flex-direction:column;
@@ -275,4 +274,18 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Rubik's cube card video: portrait clip, sized to its content and centered.
+   Declared last so it wins over the responsive video rules above. */
+video.card-img.cube{
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:min(620px,80vh);
+  aspect-ratio:1020/1104;
+  margin:16px auto;
+  object-fit:contain;
+  object-position:center;
+  background:transparent;
 }
