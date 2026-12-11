@@ -182,6 +182,7 @@ h2{
 img.card-img{display:block;background:#141414}
 video.card-img{display:block;aspect-ratio:1200/750;object-fit:cover;background:#141414}
 video.card-img.baked{filter:none}
+video.card-img.cube{aspect-ratio:1020/1104;width:auto;max-width:100%;height:min(620px,80vh);margin-left:auto;margin-right:auto;object-fit:contain;background:transparent}
 video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:min(640px,80vh);margin-left:auto;margin-right:auto;object-fit:contain;background:transparent}
 
 /* Sub-project inside a card: text above a wide screenshot */
