@@ -27,6 +27,7 @@ CHECKS = [
     ("Metro Transit Delays", f"{GH}/metro-transit-delays/",
      f"{GH}/metro-transit-delays/data/meta.json", "updated", 3),
     ("Creekside", f"{GH}/creekside/", None, None, None),
+    ("Rubik's Cube Solver", f"{GH}/rubiks-cube-solver/", None, None, None),
     ("Social Media Data Story", f"{GH}/social-media-analysis/", None, None, None),
 ]
 
