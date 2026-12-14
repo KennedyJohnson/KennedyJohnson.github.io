@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed, Fed</title>
+<meta name="description" content="A data story built from one person's Instagram, Reddit, YouTube and Twitter data downloads: how recommendation algorithms and AI reshaped scrolling, and why doomscrolling works for the companies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Fourteen years of being fed</h1>
+    <p class="lede">I downloaded what Instagram, Reddit, Google, Twitter and Snapchat keep on me, fourteen years of it, to see how feeds changed as recommendation algorithms took over. Everything here is a share or relative to its peak year, rounded. No counts, topics or names.</p>
+  </header>
+
+  <section id="habit">
+    <h2>Attention moved to whichever feed ranked hardest</h2>
+    <p>Each line is one app: Reddit upvotes, YouTube likes and Instagram likes. Every year is compared with that app's busiest year, which is set to 100%. So a point at 50% means half as much activity as that app's best year. The apps can't be compared by raw counts, since an upvote is much easier to give than a like, but you can compare when each one rose and fell.</p>
+    <div class="card">
+      <h3>How active each app was, by year</h3>
+      <p class="sub">100% = that app's busiest year. Instagram starts in 2019, when its likes become reliable in the export.</p>
+      <div class="legend" id="habit-legend"></div>
+      <div id="habit-chart"></div>
+    </div>
+    <p class="finding" id="f-habit"></p>
+    <div class="card">
+      <h3>Less talking, more watching</h3>
+      <p class="sub">Things written per year (Reddit posts and comments, YouTube comments and live chat, tweets), relative to each platform's peak year</p>
+      <div class="legend" id="talk-legend"></div>
+      <div id="talk"></div>
+    </div>
+    <p class="finding" id="f-talk"></p>
+    <div class="card">
+      <h3>2020: stuck at home</h3>
+      <p class="sub">YouTube likes per quarter, 2019–2021, relative to the busiest quarter. Dashed line: U.S. lockdowns begin (March 2020)</p>
+      <div id="lockdown"></div>
+    </div>
+    <p class="finding" id="f-lockdown"></p>
+  </section>
+
+  <section id="algorithm">
+    <h2>Who chose what showed up?</h2>
+    <p>If likes go to a handful of accounts, or to accounts and communities someone chose to follow, they're steering. If likes spread across thousands of strangers, the recommendation system is. The same measure exists on all three platforms.</p>
+    <div class="card">
+      <h3>Share of likes going to the 10 most-liked accounts or channels</h3>
+      <p class="sub">Per year. The fewer favorites, the more the feed is doing the picking.</p>
+      <div class="legend" id="top10-legend"></div>
+      <div id="top10"></div>
+    </div>
+    <div class="card">
+      <h3>Share of activity on things subscribed to or followed</h3>
+      <p class="sub">Reddit: upvotes in subscribed subreddits. YouTube: likes on channels subscribed to at the time. Instagram: likes on accounts followed now.</p>
+      <div class="legend" id="subs-legend"></div>
+      <div id="subs"></div>
+    </div>
+    <p class="finding" id="f-algo"></p>
+    <div class="card">
+      <h3>One-and-done creators</h3>
+      <p class="sub">Of the accounts or channels liked for the first time each year, the share never liked again</p>
+      <div class="legend" id="once-legend"></div>
+      <div id="once"></div>
+    </div>
+    <p class="finding" id="f-once"></p>
+  </section>
+
+  <section id="short">
+    <h2>Short video eats everything</h2>
+    <p>Instagram marks which likes were Reels. YouTube doesn't mark Shorts in the export, so this counts liked videos tagged <code>#shorts</code>, a lower bound, since many Shorts aren't tagged.</p>
+    <div class="card">
+      <h3>Share of likes on short-form video</h3>
+      <p class="sub">Dashed lines: Reels (Aug 2020) and Shorts (Mar 2021) launch in the U.S.</p>
+      <div class="legend" id="short-legend"></div>
+      <div id="short-chart"></div>
+    </div>
+    <p class="finding" id="f-short"></p>
+    <div class="card">
+      <h3>Titles written for the feed</h3>
+      <p class="sub">Share of liked YouTube titles with an emoji, and with a word in ALL CAPS</p>
+      <div class="legend" id="style-legend"></div>
+      <div id="style"></div>
+    </div>
+    <p class="finding" id="f-style"></p>
+  </section>
+
+  <section id="doom">
+    <h2>Why the endless feed works, for them</h2>
+    <p>A session here is a run of likes less than 10 minutes apart. Scrolling without liking doesn't show up in the data, so this undercounts, but it shows how the habit changed shape: from checking in for a few posts to sinking in for dozens.</p>
+    <div class="tiles" id="doom-tiles"></div>
+    <div class="card">
+      <h3>Long sessions grew with short video</h3>
+      <p class="sub">YouTube, per year: share of likes that came in a run of 20+, and share of liked videos tagged #shorts (a lower bound, since many Shorts aren't tagged). 2026 is left out because the year isn't over.</p>
+      <div class="legend" id="binge-legend"></div>
+      <div id="binge-chart"></div>
+    </div>
+    <p class="finding" id="f-doom"></p>
+    <div class="card">
+      <h3>Why short video keeps you going</h3>
+      <ul class="list">
+        <li><b>There's no bottom.</b> A feed of recommended clips never runs out, so the session ends when you decide to stop, not when the content does. The engineer who designed infinite scroll has said he regrets it, comparing endless feeds to "behavioural cocaine" (<a href="https://www.bbc.com/news/technology-44640959">BBC, 2018</a>).</li>
+        <li><b>Each clip is a small bet.</b> Most videos are fine, and every so often one is great. Not knowing which one is next keeps you swiping, the same pattern slot machines rely on.</li>
+        <li><b>Short clips mean more guesses.</b> A 20-second video gives the app a new prediction to make, and a new signal to learn from, every few seconds. It learns what holds your attention much faster than it could from long videos.</li>
+        <li><b>Time is what they sell.</b> More minutes means more ad slots, and the ranking systems are trained to predict whatever keeps you watching.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="feedback">
+    <h2>Telling the machine "no" almost stopped</h2>
+    <p>Dislikes and "Not interested" taps are the only direct negative signals you can send. On YouTube they're dated in the activity log.</p>
+    <div class="card">
+      <h3>YouTube dislikes and "Not interested" per year, relative to each one's peak year</h3>
+      <p class="sub">Dashed line: YouTube hides public dislike counts (Nov 2021)</p>
+      <div class="legend" id="neg-legend"></div>
+      <div id="neg"></div>
+    </div>
+    <p class="finding" id="f-feedback"></p>
+  </section>
+
+  <section id="ai">
+    <h2>Where AI fits</h2>
+    <p>AI shows up in this story twice. First as the ranking system itself: every feed above is ordered by machine-learned models trained on behavior like this. Second as a topic: more of what gets liked is <i>about</i> AI and tech.</p>
+    <div class="card">
+      <h3>AI and tech as a share of engagement</h3>
+      <p class="sub">Instagram: Tech &amp; AI category. Reddit: Science, Tech &amp; Data category. YouTube: liked videos with AI terms in the title (AI, ChatGPT, OpenAI, Gemini, Claude, LLM…)</p>
+      <div class="legend" id="ai-legend"></div>
+      <div id="ai-chart"></div>
+    </div>
+    <p class="finding" id="f-ai"></p>
+  </section>
+
+  <section id="machine">
+    <h2>Likes are training data</h2>
+    <p>Every like and skip on this page was also a signal. Each app ranks its feeds the same basic way: gather a few thousand possible posts, predict what you'll do with each one, and put the best predictions at the top. The patterns above line up with what the platforms say they measure.</p>
+    <div class="card">
+      <div class="tablewrap"><table class="map">
+        <tr><th>In the data</th><th>What the platforms say they use</th></tr>
+        <tr><td>One topic went from about 2% of Instagram likes to about 20%</td><td>"How well the reel matches content you tend to interact with"</td></tr>
+        <tr><td>The top 10 accounts went from most of the likes to under 10%</td><td>Pulling possible posts from anywhere, then scoring and ranking them</td></tr>
+        <tr><td>Only a few percent of this year's Instagram likes went to followed accounts</td><td>Reels and Explore: "the majority of what you see is from accounts you don't follow"</td></tr>
+        <tr><td>Almost no dislikes or "Not interested" taps any more</td><td>With few explicit "no"s, it learns almost entirely from what gets engagement</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Why it loops</h3>
+      <svg viewBox="0 0 900 150" role="img" aria-label="A loop: you like a post, the model updates its prediction, it shows more similar posts, you like more of them">
+        <g class="loop">
+          <rect x="10" y="45" width="190" height="60" rx="10"></rect><text x="105" y="80" text-anchor="middle" class="lbl">You like a cooking video</text>
+          <rect x="240" y="45" width="190" height="60" rx="10"></rect><text x="335" y="72" text-anchor="middle" class="lbl">Model raises its guess</text><text x="335" y="90" text-anchor="middle" class="lbl">that you like cooking</text>
+          <rect x="470" y="45" width="190" height="60" rx="10"></rect><text x="565" y="72" text-anchor="middle" class="lbl">Retrieval + ranking put</text><text x="565" y="90" text-anchor="middle" class="lbl">more cooking videos on top</text>
+          <rect x="700" y="45" width="190" height="60" rx="10"></rect><text x="795" y="72" text-anchor="middle" class="lbl">You see more of them,</text><text x="795" y="90" text-anchor="middle" class="lbl">so you like more of them</text>
+          <path d="M200 75 H236 M430 75 H466 M660 75 H696" marker-end="url(#arrow)"></path>
+          <path d="M795 105 V132 H105 V109" marker-end="url(#arrow)"></path>
+        </g>
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"></path></marker></defs>
+      </svg>
+    </div>
+  </section>
+
+  <section id="money">
+    <h2>What likes are worth</h2>
+    <p>The same taps that rank a feed also build an ad profile. Twitter's archive is the bluntest about it: alongside every like it lists the interests it inferred, the advertisers who targeted the account, and how many ad audiences it's in. Instagram lists every advertiser that matched the account to a customer list.</p>
+    <div class="tiles" id="money-tiles"></div>
+    <p class="finding" id="f-tw"></p>
+    <div class="card">
+      <h3>Where the profile comes from</h3>
+      <ul class="list">
+        <li><b>What you do on the app.</b> About 3 in 5 of the interests Twitter listed show up word for word in tweets that were liked. The rest came from other signals X says it uses: searches, follows, what you view, your profile, location and the apps on your phone (<a href="https://help.twitter.com/articles/20170451">How X Ads work</a>).</li>
+        <li><b>Lists businesses already have.</b> An advertiser uploads the emails and phone numbers it has, scrambled (hashed), and the platform checks them against its own users. Meta's docs: "Meta compares this with our hashed data to see if you should add someone on Facebook to your ad's audience" (<a href="https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences">Meta</a>). Thousands of advertisers matched this account that way on Instagram. Any store, app or data broker that has your email can do it.</li>
+        <li><b>People like their customers.</b> Advertisers can hand over a list of customers as "seeds" and the platform finds people who behave like them, called lookalike audiences (<a href="https://developers.facebook.com/docs/marketing-api/audiences/overview">Meta</a>). You can be in one without ever hearing of the brand.</li>
+        <li><b>Activity off the app.</b> Partners can send X things like "a hashed email address, a mobile device identifier, or browser-related information (a browser cookie ID)," so what you do on other sites and apps can feed the same profile (<a href="https://help.twitter.com/articles/20170451">How X Ads work</a>).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Who paid to reach the account</h3>
+      <p class="sub">Share of the advertisers Twitter lists as having targeted it, by sector</p>
+      <div id="tw-ads"></div>
+    </div>
+    <p class="finding">A study of 231 people's own Twitter ad data found 30 different targeting types in use, and that advertiser-uploaded lists, lookalikes and retargeting were "widely used." People rated those as the most invasive, and fewer than half thought they were fair (<a href="https://www.ftc.gov/system/files/documents/public_events/1582978/what_twitter_knows_-_characterizing_ad_targeting_practices_user_perceptions_and_ad_explanations.pdf">Wei et al., What Twitter Knows</a>).</p>
+  </section>
+
+  <section id="platforms">
+    <h2>How interests shifted</h2>
+    <p>Without naming the topics: Instagram posts were sorted into about 20 categories using their captions, and this compares friends' posts with the fastest-growing category.</p>
+    <div class="card">
+      <h3><span class="plat" style="color:var(--ig)">Instagram</span>Friends out, recommended topics in</h3>
+      <p class="sub">Share of likes per year: posts from friends vs. the fastest-growing topic</p>
+      <div class="legend" id="ig-cat-legend"></div><div id="ig-cat-chart"></div>
+      <p class="finding"><b>Friends gave way to the feed.</b> Friends' posts fell from about 1 in 6 likes to about 1 in 30, while one recommended topic rose to about 1 in 5.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Data.</b></p>
+    <ul class="list small">
+      <li>Instagram: "Download your information" (HTML)</li>
+      <li>Reddit: data request (CSV)</li>
+      <li>YouTube: Google Takeout activity (likes, dislikes, subscriptions and "Not interested" back to 2012; watch history for the last few months only)</li>
+      <li>Twitter: "Download an archive of your data" (likes, tweets and the ad-interest file)</li>
+      <li>Snapchat: "My Data" export (JSON)</li>
+    </ul>
+    <p><b>Sources.</b></p>
+    <ul class="list small">
+      <li>TechCrunch, <a href="https://techcrunch.com/2016/06/03/instagrams-new-algorithm-that-puts-the-best-posts-first-goes-live-for-all/">Instagram's new algorithm that puts the best posts first goes live for all</a> (2016)</li>
+      <li>TechCrunch, <a href="https://techcrunch.com/2017/02/15/reddit-tweaks-and-renames-public-front-page/amp/">Reddit tweaks and renames its public front page</a> (2017)</li>
+      <li>CNET, <a href="https://www.cnet.com/tech/services-and-software/youtube-ces-2018-neal-mohan/">YouTube at CES 2018, Neal Mohan</a> (2018)</li>
+      <li>Meta, <a href="https://s21.q4cdn.com/399680738/files/doc_financials/2023/q1/META-Q1-2023-Earnings-Call-Transcript.pdf">Q1 2023 earnings call transcript</a></li>
+      <li>Adam Mosseri, <a href="https://about.instagram.com/blog/announcements/instagram-ranking-explained">Instagram Ranking Explained</a> (2023)</li>
+      <li>Meta Transparency Center, <a href="https://transparency.meta.com/features/explaining-ranking/ig-reels-chaining/">Instagram Reels system card</a></li>
+      <li>Meta AI, <a href="https://ai.meta.com/blog/learning-from-videos-to-understand-the-world/">Learning from videos to understand the world</a> (2021)</li>
+      <li>Engineering at Meta, <a href="https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/">Scaling the Instagram Explore recommendations system</a> (2023)</li>
+      <li>Covington, Adams &amp; Sargin, <a href="https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/">Deep Neural Networks for YouTube Recommendations</a> (RecSys 2016)</li>
+      <li>YouTube, <a href="https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/">On YouTube's recommendation system</a> (2021)</li>
+      <li>Reddit, <a href="https://support.reddithelp.com/hc/en-us/articles/4402284777364-What-are-home-feed-recommendations">What are home feed recommendations</a></li>
+      <li>X Help Center, <a href="https://help.twitter.com/articles/20170451">How X Ads work</a></li>
+      <li>Meta for Developers, <a href="https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences">Customer File Custom Audiences</a> and <a href="https://developers.facebook.com/docs/marketing-api/audiences/overview">Audiences overview</a></li>
+      <li>Wei et al., <a href="https://www.ftc.gov/system/files/documents/public_events/1582978/what_twitter_knows_-_characterizing_ad_targeting_practices_user_perceptions_and_ad_explanations.pdf">What Twitter Knows: Characterizing Ad Targeting Practices, User Perceptions, and Ad Explanations Through Users' Own Twitter Data</a></li>
+      <li>ITU, <a href="https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use">Facts and Figures 2025: Internet use</a></li>
+      <li>Axios, <a href="https://www.axios.com/2026/05/15/human-vs-ai-written-articles">AI hasn't overtaken human writers online</a> (Graphite analysis, 2026)</li>
+    </ul>
+    <p><b>Method.</b> Reddit votes aren't dated, so each is dated by interpolating Reddit's sequential IDs between dated posts from the same account. Instagram categories come from <code>all-MiniLM-L6-v2</code> embeddings, sentiment from <code>twitter-roberta-base-sentiment-latest</code>. Sessions are runs of likes under 10 minutes apart.</p>
+    <p><b>Privacy.</b> Only trends are published: shares and values relative to their peak year, rounded. No counts, topic names, account, channel or subreddit names, captions, titles, searches, messages, times of day or individual timestamps. Raw exports stay on my machine, and each build fails if unexpected text reaches the page data.</p>
+    <p><a href="https://kennedyjohnson.github.io/">Back to portfolio</a></p>
+  </footer>
+</main>
+<div class="tip" id="tip"></div>
+<script src="data_instagram.js"></script>
+<script src="data_reddit.js"></script>
+<script src="data_youtube.js"></script>
+<script src="data_trends.js"></script>
+<script src="data_twitter.js"></script>
+<script src="app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d8de94c97044ab3a52df3918fc58f61"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
