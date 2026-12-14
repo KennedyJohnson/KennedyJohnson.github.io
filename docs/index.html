@@ -12,9 +12,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,400&family=DM+Serif+Display&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
-  <link rel="stylesheet" href="styles.css?v=56">
+  <link rel="stylesheet" href="styles.css?v=57">
 </head>
 <body>
   <header class="site-header">
@@ -37,7 +35,7 @@
           <p>I build governance pipelines and cloud automations that keep shared Databricks and AWS infrastructure cost-efficient, compliant, and secure for hundreds of analytics users at Travelers.</p>
           <p>Outside of work, I like building side projects that scratch my own curiosity, from interactive maps and transit tools to machine learning experiments. The projects below are things I've built in my free time to learn new tools, explore data I find interesting, and create something people can actually use.</p>
         </div>
-        <img src="images/headshot.jpg" alt="Photo of Ken Johnson" class="profile-pic">
+        <img src="images/headshot-680.webp" srcset="images/headshot-480.webp 480w, images/headshot-680.webp 680w" sizes="(max-width:768px) 240px, 340px" width="680" height="641" alt="Photo of Ken Johnson" class="profile-pic" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -47,16 +45,16 @@
       <div class="projects-grid">
         <article class="card featured">
           <h3><a class="title-link" href="https://gopher-x-metro.github.io/" target="_blank" rel="noopener">Gopher X Metro</a></h3>
-          <p class="lead">One live map of every U of M campus bus alongside Metro Transit buses and light rail, rebuilt to run free with no API keys. I built it in 2024 with a team from Social Coding at UMN and revived it in 2026 after the original hosting lapsed.</p>
+          <p class="lead">One live map of every U of M campus bus alongside Metro Transit buses and light rail, rebuilt to run free with no API keys. I built it in 2024 with a team from Social Coding at UMN and revived it in 2026 after the original hosting lapsed. Independent project, not affiliated with the University of Minnesota or Metro Transit.</p>
           <p class="stat" id="gopher-stat" hidden></p>
-          <video src="videos/gopher.mp4?v=2" poster="images/gopher-poster.jpg" class="card-img portrait" muted loop playsinline preload="metadata" aria-label="Gopher X Metro on a phone: picking routes, tapping a live bus for its next stop and delay, checking nearby stop departures, and searching for a place"></video>
+          <video src="videos/gopher.mp4?v=2" poster="images/gopher-poster.jpg" class="card-img portrait" muted loop playsinline preload="none" aria-label="Gopher X Metro on a phone: picking routes, tapping a live bus for its next stop and delay, checking nearby stop departures, and searching for a place"></video>
           <div class="sub">
             <h4><a class="title-link" href="https://kennedyjohnson.github.io/metro-transit-delays/" target="_blank" rel="noopener">Delay Forecast: Will My Bus Be Late?</a></h4>
             <div class="sub-body">
               <div class="sub-text">
                 <p>Pick a route, stop and time to see how often each departure runs late or early, plus the chance it is 5+ minutes late. LightGBM models retrained daily on live-feed history and weather run right in the browser.</p>
               </div>
-              <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/bus-mobile.webp?v=4"><img src="images/bus-wide.webp?v=3" class="sub-img" alt="Will my bus be late? Route 2 toward Central / U of M from Franklin Ave and Hennepin, listing each upcoming departure with its usual delay and chance of running 5+ minutes late" loading="lazy"></picture></div>
+              <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/bus-mobile.webp?v=4"><img src="images/bus-wide.webp?v=3" class="sub-img" alt="Will my bus be late? Route 2 toward Central / U of M from Franklin Ave and Hennepin, listing each upcoming departure with its usual delay and chance of running 5+ minutes late" loading="lazy" decoding="async"></picture></div>
             </div>
           </div>
         </article>
@@ -64,14 +62,14 @@
         <article class="card wide">
           <h3><a class="title-link" href="https://github.com/KennedyJohnson/home-automation-kit" target="_blank" rel="noopener">Home Automation Kit</a></h3>
           <p class="lead">I wanted my lights, thermostat, lock, TV, phone and PC to work together without a cloud account, so I built it all around a Raspberry Pi Zero 2 W. It runs schedules and an automatic away/home mode, serves one dashboard to my phone, PC, LG TV and an old Skylight frame on the wall, and gets my iPhone's texts and notifications onto Linux over Bluetooth. I turned it into a public repo with setup guides for each piece, so other people can build their own with help from Claude Code.</p>
-          <picture><source media="(max-width:600px)" srcset="images/home-automation-mobile.webp?v=1"><img src="images/home-automation-static.webp?v=1" class="card-img" alt="The home dashboard with demo data: a landscape photo with reminders and a step count, a large clock, current weather and an hourly forecast, a next-up countdown, the calendar, home controls for the thermostat, lights, fan and door lock, and a five-day forecast" loading="lazy"></picture>
+          <picture><source media="(max-width:600px)" srcset="images/home-automation-mobile.webp?v=1"><img src="images/home-automation-static.webp?v=1" class="card-img" alt="The home dashboard with demo data: a landscape photo with reminders and a step count, a large clock, current weather and an hourly forecast, a next-up countdown, the calendar, home controls for the thermostat, lights, fan and door lock, and a five-day forecast" loading="lazy" decoding="async"></picture>
           <div class="sub">
             <h4><a class="title-link" href="https://github.com/KennedyJohnson/local-llm-optimizations" target="_blank" rel="noopener">Local LLM Optimizations</a></h4>
             <div class="sub-body">
               <div class="sub-text">
                 <p>Run a 35B local model at ~90 tokens a second on an 8 GB graphics card by splitting experts across RAM and GPU, drafting tokens speculatively and caching shared prompts. The repo also keeps the dense-model setup that ran 5-8x slower and the lessons from it.</p>
               </div>
-              <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/llm-speeds-mobile.webp?v=1"><img src="images/llm-speeds.webp?v=1" class="sub-img" alt="Bar chart of measured writing speed on one PC: dense 27B at about 2 tokens per second, about 4 after adding an MTP draft head and auto layer split, about 46 with a MoE model on llama.cpp, and about 90 on Strata with a DFlash2 drafter" loading="lazy"></picture></div>
+              <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/llm-speeds-mobile.webp?v=1"><img src="images/llm-speeds.webp?v=1" class="sub-img" alt="Bar chart of measured writing speed on one PC: dense 27B at about 2 tokens per second, about 4 after adding an MTP draft head and auto layer split, about 46 with a MoE model on llama.cpp, and about 90 on Strata with a DFlash2 drafter" loading="lazy" decoding="async"></picture></div>
             </div>
           </div>
         </article>
@@ -79,14 +77,14 @@
         <article class="card featured">
           <h3><a class="title-link" href="https://twin-cities-living-quality-map.ken-j.workers.dev/" target="_blank" rel="noopener">Twin Cities Living Quality Map</a></h3>
           <p class="lead">Scores every Minneapolis and St. Paul district from 0 to 100 on safety, opportunity, amenities, transportation and economic profile, using public data refreshed automatically. Search any address to see its breakdown and multi-year trends.</p>
-          <video src="videos/map.webm?v=2" poster="images/map.png?v=2" class="card-img" muted loop playsinline preload="metadata" aria-label="Searching an address on the Twin Cities Living Quality Map and scrolling its score breakdown"></video>
+          <video src="videos/map.webm?v=2" poster="images/map-poster.webp?v=1" class="card-img" muted loop playsinline preload="none" aria-label="Searching an address on the Twin Cities Living Quality Map and scrolling its score breakdown"></video>
           <div class="sub">
             <h4><a class="title-link" href="https://kennedyjohnson.github.io/twin-cities-property-assessment/" target="_blank" rel="noopener">Minneapolis Home Assessment Check</a></h4>
             <div class="sub-body">
               <div class="sub-text">
-                <p>Type a Minneapolis address to compare its assessed value with time-adjusted prices of similar nearby sales, plus an independent estimate of this month's sale price. The price model is more accurate than the city's (9.6% vs 12.1% error) and never sees the city's values.</p>
+                <p>Type a Minneapolis address to compare its assessed value with time-adjusted prices of similar nearby sales, plus an independent estimate of this month's sale price. The price model is more accurate than the city's (9.2% vs 11.9% error) and never sees the city's values.</p>
               </div>
-              <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/home-mobile.webp?v=3"><img src="images/home-wide.webp?v=3" class="sub-img" alt="Minneapolis Home Assessment Check for 2959 Lincoln St NE: the city value next to what similar homes sold for and the model estimate with a range, and a stamped verdict comparing the two" loading="lazy"></picture></div>
+              <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/home-mobile.webp?v=3"><img src="images/home-wide.webp?v=3" class="sub-img" alt="Minneapolis Home Assessment Check for 2959 Lincoln St NE: the city value next to what similar homes sold for and the model estimate with a range, and a stamped verdict comparing the two" loading="lazy" decoding="async"></picture></div>
             </div>
           </div>
         </article>
@@ -94,19 +92,19 @@
         <article class="card wide">
           <h3><a class="title-link" href="https://kennedyjohnson.github.io/will-my-flight-be-delayed/" target="_blank" rel="noopener">Will My Flight Be Delayed?</a></h3>
           <p class="lead">Enter a US flight number and date to get the chance it arrives 15+ minutes late, with a route map and live weather. A LightGBM model trained on 14M flights picks out delayed flights 73% of the time, versus 62% from a flight's past on-time record alone.</p>
-          <picture><source media="(max-width:600px)" srcset="images/flight-mobile.webp?v=3"><img src="images/flight-static.webp?v=3" class="card-img" alt="Will My Flight Be Delayed? for AA 2919 from DFW to CVG: airport codes on split-flap tiles, the route map and weather, and a 39% chance of arriving 15+ minutes late" loading="lazy"></picture>
+          <picture><source media="(max-width:600px)" srcset="images/flight-mobile.webp?v=3"><img src="images/flight-static.webp?v=3" class="card-img" alt="Will My Flight Be Delayed? for AA 2919 from DFW to CVG: airport codes on split-flap tiles, the route map and weather, and a 39% chance of arriving 15+ minutes late" loading="lazy" decoding="async"></picture>
         </article>
 
         <article class="card wide">
           <h3><a class="title-link" href="https://kennedyjohnson.github.io/movie-tv-recommender/" target="_blank" rel="noopener">Movie &amp; TV Recommender</a></h3>
           <p class="lead">Rate a few movies and TV shows and get one mixed list of what to watch next. The movie model won my benchmark of eight recommenders on 33.8M ratings, ranking relevant movies about 7x better than a standard baseline. TV picks and movie-to-show links come from TMDB data.</p>
-          <picture><source media="(max-width:600px)" srcset="images/movies-mobile.webp?v=3"><img src="images/movies-static.webp?v=3" class="card-img" alt="Movie &amp; TV Recommender after rating four movies and two TV shows: one ranked grid mixing films and shows, each tagged Film or TV and explained by the titles it is similar to, with an All / Movies / TV switch and genre and year filters" loading="lazy"></picture>
+          <picture><source media="(max-width:600px)" srcset="images/movies-mobile.webp?v=3"><img src="images/movies-static.webp?v=3" class="card-img" alt="Movie &amp; TV Recommender after rating four movies and two TV shows: one ranked grid mixing films and shows, each tagged Film or TV and explained by the titles it is similar to, with an All / Movies / TV switch and genre and year filters" loading="lazy" decoding="async"></picture>
         </article>
 
         <article class="card wide">
           <h3><a class="title-link" href="https://kennedyjohnson.github.io/social-media-analysis/" target="_blank" rel="noopener">Fourteen Years of Being Fed</a></h3>
           <p class="lead">I downloaded what Instagram, Reddit, YouTube, Twitter and Snapchat keep on me, 14 years of it, to see how recommendation feeds changed the way people scroll. Attention followed whichever feed did the most picking, long sessions grew right alongside short video, and likes turned into ad profiles. The page shows trends only, with no counts or names.</p>
-          <picture><source media="(max-width:600px)" srcset="images/social-mobile.webp?v=2"><img src="images/social-static.webp?v=2" class="card-img" alt="Chart: long sessions grew with short video. Shares of YouTube likes in runs of 20+ and of liked #shorts videos stay near zero until 2021, then rise together after Shorts launched, with long sessions reaching about a third of likes by 2025" loading="lazy"></picture>
+          <picture><source media="(max-width:600px)" srcset="images/social-mobile.webp?v=2"><img src="images/social-static.webp?v=2" class="card-img" alt="Chart: long sessions grew with short video. Shares of YouTube likes in runs of 20+ and of liked #shorts videos stay near zero until 2021, then rise together after Shorts launched, with long sessions reaching about a third of likes by 2025" loading="lazy" decoding="async"></picture>
         </article>
       </div>
     </section>
@@ -117,13 +115,13 @@
       <div class="projects-grid">
         <article class="card">
           <h3><a class="title-link" href="https://kennedyjohnson.github.io/creekside/" target="_blank" rel="noopener">Creekside</a></h3>
-          <p class="lead">A couch co-op pixel puzzle-platformer for two players, where an otter and a red panda work through ten chapters of teamwork puzzles. Built from scratch for the browser on the Emerald WebGL engine, with procedural pixel art and synthesized chiptune audio.</p>
-          <video src="videos/creekside.webm" poster="images/creekside.png" class="card-img" muted loop playsinline preload="metadata" aria-label="Creekside gameplay: in the rainy Thunder Peak chapter, the otter and red panda ride updraft fans up to a key and a lost goat kid, with Bear the dog following"></video>
+          <p class="lead">A couch co-op pixel puzzle-platformer for two players, where an otter and a red panda work through twelve chapters of teamwork puzzles. Built from scratch for the browser on the Emerald WebGL engine, with procedural pixel art and synthesized chiptune audio.</p>
+          <video src="videos/creekside.webm" poster="images/creekside.webp?v=1" class="card-img" muted loop playsinline preload="none" aria-label="Creekside gameplay: in the rainy Thunder Peak chapter, the otter and red panda ride updraft fans up to a key and a lost goat kid, with Bear the dog following"></video>
         </article>
         <article class="card">
           <h3><a class="title-link" href="https://kennedyjohnson.github.io/rubiks-cube-solver/" target="_blank" rel="noopener">Rubik's Cube Solver</a></h3>
-          <p class="lead">A working Rubik's cube in one HTML file: scramble it, turn it by hand, or let a two-phase search solve it. Hovering a turn button lights the layer you're about to move.</p>
-          <video src="videos/rubiks.mp4?v=8" poster="images/rubiks-poster.jpg?v=3" class="card-img baked cube" muted loop playsinline preload="metadata" aria-label="The Rubik's cube solver page: a solved cube is scrambled at random, then turns back to solved move by move with the scramble and solve tapes shown"></video>
+          <p class="lead">A working Rubik's cube in one HTML file: scramble it, turn it by hand, or let a two-phase search solve it in about 20 moves. Photo input reads a real cube from six pictures, and hovering a turn button lights the layer you're about to move.</p>
+          <video src="videos/rubiks.mp4?v=8" poster="images/rubiks-poster.jpg?v=3" class="card-img baked cube" muted loop playsinline preload="none" aria-label="The Rubik's cube solver page: a solved cube is scrambled at random, then turns back to solved move by move with the scramble and solve tapes shown"></video>
         </article>
       </div>
     </section>
