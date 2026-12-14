@@ -12,9 +12,12 @@ Personal portfolio: hand-written static HTML/CSS in `docs/` (`index.html`, `styl
 ## Rules
 - Edit together: `styles.css` change → bump `styles.css?v=N` in `index.html`; replaced image/video → bump its `?v=N`; a `*-wide.webp` needs a `*-mobile.webp` in the same `<picture>` (`media="(max-width:600px)"`), rendered at 360px CSS width @2x so text stays legible.
 - Card numbers are copied exactly from each project's README/live site, and kept in sync with the profile README (`~/Documents/Github/KennedyJohnson/README.md`).
+- Every card image carries `width`/`height` from its real desktop file, so a missing or slow image keeps its box and the card layout cannot collapse; `img.card-img`/`.sub-img` also have a dark background. A `*-mobile.webp` keeps its own ratio once it loads.
+- `docs/404.html` is the custom GitHub Pages 404 (Pages serves `docs/404.html` for unknown paths). It links with root-absolute URLs (`/styles.css`, `/#projects`) because Pages keeps the requested path in the address bar.
 - New project: add it to `CHECKS` in `.github/scripts/health.py` and to a bullet in the profile README. `scripts/check_sync.py` fails until the card's live site and repo link appear in both places.
 - Committed by bots: `docs/data/analytics.json` (weekly `analytics.yml`). `git pull --rebase` first.
 - Automation: `health.yml` (weekly) runs `health.py` (each live site loads, data files fresh) + lychee link check; failure opens a `stale-data` issue. `sync-check.yml` (on push to main + weekly) runs `scripts/check_sync.py`; failure opens or updates a "Portfolio sync check failed" issue.
+- Pages publishes `main` `/docs` directly, with no build step and no deploy gate: a push goes live as-is. The on-push sync check is the only automated guard — it fails and opens an issue when a local asset referenced by `index.html` is missing or the project links drift, but the page stays live until the next push fixes it. Run `python3 scripts/check_sync.py` before pushing anything that moves files.
 - Secrets: none locally. `CF_API_TOKEN` is a GitHub Actions secret used only by `analytics.yml`.
 - Custom domain: decided 2026-11-01 to stay on `kennedyjohnson.github.io` (a lapsed domain would break every résumé/LinkedIn link).
 - If revisited: buy it, add `docs/CNAME`, point DNS at Pages, enable "Enforce HTTPS", then update `health.py` checks and résumé links.
