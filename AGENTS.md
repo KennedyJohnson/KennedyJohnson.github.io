@@ -6,15 +6,15 @@ Personal portfolio: hand-written static HTML/CSS in `docs/` (`index.html`, `styl
 - Preview: `cd ~/Documents/Github/KennedyJohnson.github.io && python3 -m http.server 8000 -d docs` → http://localhost:8000
 - Mobile check (before and after every `docs/` change): `cd ~/Documents/Github/KennedyJohnson.github.io && mobile-check docs`, then open the phone screenshot it names and crop a card to check text in images is readable.
 - Résumé: edit `resume/Kennedy_Johnson_Resume.tex`, then `cd ~/Documents/Github/KennedyJohnson.github.io/resume && latexmk -pdf Kennedy_Johnson_Resume.tex && cp Kennedy_Johnson_Resume.pdf ../docs/` (build files are gitignored).
-- Tests: none. `.github/scripts/health.py` checks the live sites (needs network + `certifi`).
+- Tests: `python3 scripts/check_sync.py` — local assets exist, external links answer, and the portfolio's project links match the profile README (needs network; `--offline` skips the external requests). `.github/scripts/health.py` checks the live sites and their data freshness (needs network + `certifi`).
 - Deploy: push to main (Pages serves `main` `/docs`).
 
 ## Rules
 - Edit together: `styles.css` change → bump `styles.css?v=N` in `index.html`; replaced image/video → bump its `?v=N`; a `*-wide.webp` needs a `*-mobile.webp` in the same `<picture>` (`media="(max-width:600px)"`), rendered at 360px CSS width @2x so text stays legible.
 - Card numbers are copied exactly from each project's README/live site, and kept in sync with the profile README (`~/Documents/Github/KennedyJohnson/README.md`).
-- New project: add it to `CHECKS` in `.github/scripts/health.py`.
+- New project: add it to `CHECKS` in `.github/scripts/health.py` and to a bullet in the profile README. `scripts/check_sync.py` fails until the card's live site and repo link appear in both places.
 - Committed by bots: `docs/data/analytics.json` (weekly `analytics.yml`). `git pull --rebase` first.
-- Automation: `health.yml` (weekly) runs `health.py` (each live site loads, data files fresh) + lychee link check; failure opens a `stale-data` issue.
+- Automation: `health.yml` (weekly) runs `health.py` (each live site loads, data files fresh) + lychee link check; failure opens a `stale-data` issue. `sync-check.yml` (on push to main + weekly) runs `scripts/check_sync.py`; failure opens or updates a "Portfolio sync check failed" issue.
 - Secrets: none locally. `CF_API_TOKEN` is a GitHub Actions secret used only by `analytics.yml`.
 - Custom domain: decided 2026-11-01 to stay on `kennedyjohnson.github.io` (a lapsed domain would break every résumé/LinkedIn link).
 - If revisited: buy it, add `docs/CNAME`, point DNS at Pages, enable "Enforce HTTPS", then update `health.py` checks and résumé links.
