@@ -223,6 +223,9 @@ h2{
 
 .card p.stat{font-family:"Newsreader",serif;font-style:italic;font-size:.95rem;opacity:.8;margin:-.5rem 0 1rem}
 
+/* width/height attributes reserve space; height:auto stops them stretching images */
+img{max-width:100%;height:auto}
+
 .card-img{
   width:100%;
   height:auto;
@@ -243,7 +246,7 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
 .card .sub h4{margin:0 0 .5rem;font-size:1.05rem}
 .card .sub-body{display:grid;grid-template-columns:1fr;gap:.75rem}
 .card .sub-text p{margin:0 0 .9rem}
-.card .sub-img{display:block;width:100%;max-width:700px;margin:0 auto;border-radius:8px;border:1px solid rgba(128,128,128,.25);background:#141414}
+.card .sub-img{display:block;width:100%;height:auto;max-width:700px;margin:0 auto;border-radius:8px;border:1px solid rgba(128,128,128,.25);background:#141414}
 
 /* Without JavaScript: videos stay on their posters and the demo links still work. */
 .noscript-note{margin:1.25rem 0 0;padding:1rem 1.25rem;border:1px dashed var(--border);border-radius:6px;background:rgba(255,255,255,.03)}
