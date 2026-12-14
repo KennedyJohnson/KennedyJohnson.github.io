@@ -243,7 +243,12 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
 .card .sub h4{margin:0 0 .5rem;font-size:1.05rem}
 .card .sub-body{display:grid;grid-template-columns:1fr;gap:.75rem}
 .card .sub-text p{margin:0 0 .9rem}
-.card .sub-img{display:block;width:100%;max-width:700px;margin:0 auto;border-radius:8px;border:1px solid rgba(128,128,128,.25)}
+.card .sub-img{display:block;width:100%;max-width:700px;margin:0 auto;border-radius:8px;border:1px solid rgba(128,128,128,.25);background:#141414}
+
+/* Without JavaScript: videos stay on their posters and the demo links still work. */
+.noscript-note{margin:1.25rem 0 0;padding:1rem 1.25rem;border:1px dashed var(--border);border-radius:6px;background:rgba(255,255,255,.03)}
+.noscript-note p{margin:.25rem 0}
+.noscript-note .source-list{justify-content:flex-start;margin-top:.75rem}
 
 /* Source code links */
 .source-list{list-style:none;margin:1.5rem auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.75rem}
