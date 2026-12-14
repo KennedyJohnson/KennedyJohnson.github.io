@@ -38,6 +38,23 @@ def get(url):
         return r.read()
 
 
+def check_repo_descriptions():
+    """Every public repo on the profile needs a description."""
+    url = "https://api.github.com/users/KennedyJohnson/repos?per_page=100&type=owner"
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "portfolio-health-check", "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60, context=TLS) as r:
+            repos = json.load(r)
+    except Exception as e:
+        return [f"**GitHub repo descriptions**: couldn't list repos ({e})"]
+    missing = [r["name"] for r in repos if not (r.get("description") or "").strip()]
+    if not missing:
+        print("ok   GitHub repo descriptions")
+        return []
+    return [f"**GitHub repo descriptions**: missing on {', '.join(f'`{n}`' for n in missing)}."]
+
+
 problems = []
 for name, page, fresh_url, key, max_days in CHECKS:
     try:
@@ -59,6 +76,8 @@ for name, page, fresh_url, key, max_days in CHECKS:
     print(f"{status:<5}{name}: data {age} days old (limit {max_days})")
     if age > max_days:
         problems.append(f"**{name}** data is {age} days old (limit {max_days}). Check its refresh workflow.")
+
+problems += check_repo_descriptions()
 
 if problems:
     with open("health_report.md", "w") as f:
