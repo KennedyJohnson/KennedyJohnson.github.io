@@ -9,5 +9,6 @@ resume/*.synctex.gz
 texput.log
 resume/Kennedy_Johnson_Resume.pdf
 
-# Written by .github/scripts/health.py when run locally
+# Written by .github/scripts/health.py and scripts/check_sync.py when run locally
 health_report.md
+sync_report.md
