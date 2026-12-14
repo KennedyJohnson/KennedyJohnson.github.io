@@ -20,7 +20,7 @@ CHECKS = [
      f"{GH}/twin-cities-property-assessment/data/summary.json", "built", 60),
     ("Flight Delays", f"{GH}/will-my-flight-be-delayed/",
      f"{GH}/will-my-flight-be-delayed/data/metrics.json", "schedule_through", 150),
-    ("Movie & TV Recommender", f"{GH}/movie-tv-recommender/",
+    ("Movie Recommender", f"{GH}/movie-tv-recommender/",
      f"{GH}/movie-tv-recommender/data/last_updated.json", "updated", 45),
     ("Gopher X Metro", "https://gopher-x-metro.github.io/",
      "https://gopher-x-metro.github.io/data/last_updated.json", "updated", 14),
