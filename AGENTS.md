@@ -3,6 +3,7 @@
 Personal portfolio: hand-written static HTML/CSS in `docs/` (`index.html`, `styles.css`, `images/`, `videos/`, résumé + capstone PDFs). No build step. Each project card links to a live site + repo; those projects are separate repos under `~/Documents/Github/`.
 
 ## Commands
+- Checks (also CI): `cd ~/Documents/Github/KennedyJohnson.github.io && bash scripts/check.sh` — offline local-asset and profile-sync check; `python3 scripts/check_sync.py` also checks external links.
 - Preview: `cd ~/Documents/Github/KennedyJohnson.github.io && python3 -m http.server 8000 -d docs` → http://localhost:8000
 - Mobile check (before and after every `docs/` change): `cd ~/Documents/Github/KennedyJohnson.github.io && mobile-check docs`, then open the phone screenshot it names and crop a card to check text in images is readable.
 - Résumé: edit `resume/Kennedy_Johnson_Resume.tex`, then `cd ~/Documents/Github/KennedyJohnson.github.io/resume && latexmk -pdf Kennedy_Johnson_Resume.tex && cp Kennedy_Johnson_Resume.pdf ../docs/` (build files are gitignored).
@@ -22,4 +23,4 @@ Personal portfolio: hand-written static HTML/CSS in `docs/` (`index.html`, `styl
 - Custom domain: decided 2026-11-01 to stay on `kennedyjohnson.github.io` (a lapsed domain would break every résumé/LinkedIn link).
 - If revisited: buy it, add `docs/CNAME`, point DNS at Pages, enable "Enforce HTTPS", then update `health.py` checks and résumé links.
 
-Done when: `mobile-check docs` passes, screenshot text is readable, cache-busters are bumped, and links in changed cards open the right live site/repo.
+Done when: `bash scripts/check.sh` passes, `mobile-check docs` passes, screenshot text is readable, cache-busters are bumped, and links in changed cards open the right live site/repo.

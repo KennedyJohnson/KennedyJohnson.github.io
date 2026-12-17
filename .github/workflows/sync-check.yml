@@ -5,6 +5,7 @@ name: Portfolio sync check
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
     - cron: "0 15 * * 1" # Mondays, after the weekly health check
   workflow_dispatch:
@@ -27,9 +28,9 @@ jobs:
       - name: Fetch the profile README
         run: git clone --depth 1 https://github.com/KennedyJohnson/KennedyJohnson.git "$RUNNER_TEMP/profile"
       - name: Check links and project sync
-        run: python3 scripts/check_sync.py --profile "$RUNNER_TEMP/profile/README.md"
+        run: bash scripts/check.sh --online --profile "$RUNNER_TEMP/profile/README.md"
       - name: Open or update the sync issue
-        if: failure()
+        if: failure() && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -46,7 +47,7 @@ jobs:
           fi
 
       - name: Close the issue when it passes again
-        if: success()
+        if: success() && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
