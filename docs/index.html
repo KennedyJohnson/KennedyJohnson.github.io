@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Ken Johnson</title>
+  <title>Ken Johnson — Data Engineer &amp; MS Analytics Student</title>
   <meta name="description" content="Ken Johnson: Data Engineer at Travelers Insurance and MS Analytics student at Georgia Tech. Portfolio of data engineering and machine learning projects." />
-  <meta property="og:title" content="Ken Johnson" />
+  <link rel="canonical" href="https://kennedyjohnson.github.io/" />
+  <meta property="og:title" content="Ken Johnson — Data Engineer &amp; MS Analytics Student" />
   <meta property="og:description" content="Data Engineer at Travelers Insurance, MS Analytics at Georgia Tech. Portfolio of data engineering and machine learning projects." />
-  <meta property="og:image" content="https://kennedyjohnson.github.io/images/headshot.jpg" />
+  <meta property="og:url" content="https://kennedyjohnson.github.io/" />
+  <meta property="og:image" content="https://kennedyjohnson.github.io/images/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=58">
+  <link rel="stylesheet" href="styles.css?v=60">
 </head>
 <body>
   <header class="site-header">
@@ -44,15 +49,21 @@
 
       <div class="projects-grid">
         <article class="card featured">
-          <h3><a class="title-link" href="https://gopher-x-metro.github.io/" target="_blank" rel="noopener">Gopher X Metro</a></h3>
-          <p class="lead">One live map of every U of M campus bus alongside Metro Transit buses and light rail, rebuilt to run free with no API keys. I built it in 2024 with a team from Social Coding at UMN and revived it in 2026 after the original hosting lapsed. Independent project, not affiliated with the University of Minnesota or Metro Transit.</p>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://gopher-x-metro.github.io/" target="_blank" rel="noopener">Gopher X Metro</a></h3>
+            <a class="repo-link" href="https://github.com/Gopher-X-Metro/gopher-x-metro.github.io" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p class="lead">One live map of every U of M campus bus alongside Metro Transit buses and light rail. Built in 2024 with a team from Social Coding at UMN and revived in 2026 to run free with no paid services. Independent project, not affiliated with the University of Minnesota or Metro Transit.</p>
           <p class="stat" id="gopher-stat" hidden></p>
           <video src="videos/gopher.mp4?v=2" poster="images/gopher-poster.jpg" class="card-img portrait" muted loop playsinline preload="none" aria-label="Gopher X Metro on a phone: picking routes, tapping a live bus for its next stop and delay, checking nearby stop departures, and searching for a place"></video>
           <div class="sub">
-            <h4><a class="title-link" href="https://kennedyjohnson.github.io/metro-transit-delays/" target="_blank" rel="noopener">Delay Forecast: Will My Bus Be Late?</a></h4>
+            <div class="card-head">
+              <h4><a class="title-link" href="https://kennedyjohnson.github.io/metro-transit-delays/" target="_blank" rel="noopener">Delay Forecast: Will My Bus Be Late?</a></h4>
+              <a class="repo-link" href="https://github.com/KennedyJohnson/metro-transit-delays" target="_blank" rel="noopener">Source ↗</a>
+            </div>
             <div class="sub-body">
               <div class="sub-text">
-                <p>Pick a route, stop and time to see how often each departure runs late or early, plus the chance it is 5+ minutes late. LightGBM models retrained daily on live-feed history and weather run right in the browser.</p>
+                <p>Pick a route, stop and time to see how often each departure runs late or early and the chance it is 5+ minutes late. LightGBM models retrained daily on live-feed history and weather run in the browser.</p>
               </div>
               <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/bus-mobile.webp?v=4"><img src="images/bus-wide.webp?v=3" width="2520" height="1070" class="sub-img" alt="Will my bus be late? Route 2 toward Central / U of M from Franklin Ave and Hennepin, listing each upcoming departure with its usual delay and chance of running 5+ minutes late" loading="lazy" decoding="async"></picture></div>
             </div>
@@ -60,11 +71,17 @@
         </article>
 
         <article class="card wide">
-          <h3><a class="title-link" href="https://github.com/KennedyJohnson/home-automation-kit" target="_blank" rel="noopener">Home Automation Kit</a></h3>
-          <p class="lead">I wanted my lights, thermostat, lock, TV, phone and PC to work together without a cloud account, so I built it all around a Raspberry Pi Zero 2 W. It runs schedules and an automatic away/home mode, serves one dashboard to my phone, PC, LG TV and an old Skylight frame on the wall, and gets my iPhone's texts and notifications onto Linux over Bluetooth. I turned it into a public repo with setup guides for each piece, so other people can build their own with help from Claude Code.</p>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://github.com/KennedyJohnson/home-automation-kit" target="_blank" rel="noopener">Home Automation Kit</a></h3>
+            <a class="repo-link" href="https://github.com/KennedyJohnson/home-automation-kit" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p class="lead">My lights, thermostat, lock, TV, phone and PC work together through a Raspberry Pi Zero 2 W with no cloud account. It runs schedules and automatic away/home mode, serves one dashboard to my phone, PC, LG TV and an old Skylight frame on the wall, and brings my iPhone's texts and notifications onto Linux over Bluetooth. I turned it into a public repo with setup guides for each piece.</p>
           <picture><source media="(max-width:600px)" srcset="images/home-automation-mobile.webp?v=1"><img src="images/home-automation-static.webp?v=1" width="1400" height="900" class="card-img" alt="The home dashboard with demo data: a landscape photo with reminders and a step count, a large clock, current weather and an hourly forecast, a next-up countdown, the calendar, home controls for the thermostat, lights, fan and door lock, and a five-day forecast" loading="lazy" decoding="async"></picture>
           <div class="sub">
-            <h4><a class="title-link" href="https://github.com/KennedyJohnson/local-llm-optimizations" target="_blank" rel="noopener">Local LLM Optimizations</a></h4>
+            <div class="card-head">
+              <h4><a class="title-link" href="https://github.com/KennedyJohnson/local-llm-optimizations" target="_blank" rel="noopener">Local LLM Optimizations</a></h4>
+              <a class="repo-link" href="https://github.com/KennedyJohnson/local-llm-optimizations" target="_blank" rel="noopener">Source ↗</a>
+            </div>
             <div class="sub-body">
               <div class="sub-text">
                 <p>Run a 35B local model at ~90 tokens a second on an 8 GB graphics card by splitting experts across RAM and GPU, drafting tokens speculatively and caching shared prompts. The repo also keeps the dense-model setup that ran 5-8x slower and the lessons from it.</p>
@@ -75,14 +92,20 @@
         </article>
 
         <article class="card featured">
-          <h3><a class="title-link" href="https://twin-cities-living-quality-map.ken-j.workers.dev/" target="_blank" rel="noopener">Twin Cities Living Quality Map</a></h3>
-          <p class="lead">Scores every Minneapolis and St. Paul district from 0 to 100 on safety, opportunity, amenities, transportation and economic profile, using public data refreshed automatically. Search any address to see its breakdown and multi-year trends.</p>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://twin-cities-living-quality-map.ken-j.workers.dev/" target="_blank" rel="noopener">Twin Cities Living Quality Map</a></h3>
+            <a class="repo-link" href="https://github.com/KennedyJohnson/Twin-Cities_Living_Quality_Map" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p class="lead">Scores every Minneapolis and St. Paul district from 0 to 100 on safety, opportunity, amenities, transportation and economic profile, from public data refreshed automatically. Search any address for its breakdown and multi-year trends.</p>
           <video src="videos/map.webm?v=2" poster="images/map-poster.webp?v=1" class="card-img" muted loop playsinline preload="none" aria-label="Searching an address on the Twin Cities Living Quality Map and scrolling its score breakdown"></video>
           <div class="sub">
-            <h4><a class="title-link" href="https://kennedyjohnson.github.io/twin-cities-property-assessment/" target="_blank" rel="noopener">Minneapolis Home Assessment Check</a></h4>
+            <div class="card-head">
+              <h4><a class="title-link" href="https://kennedyjohnson.github.io/twin-cities-property-assessment/" target="_blank" rel="noopener">Minneapolis Home Assessment Check</a></h4>
+              <a class="repo-link" href="https://github.com/KennedyJohnson/twin-cities-property-assessment" target="_blank" rel="noopener">Source ↗</a>
+            </div>
             <div class="sub-body">
               <div class="sub-text">
-                <p>Type a Minneapolis address to compare its assessed value with time-adjusted prices of similar nearby sales, plus an independent estimate of this month's sale price. The price model is more accurate than the city's (9.2% vs 11.9% error) and never sees the city's values.</p>
+                <p>Type a Minneapolis address to compare its assessed value with time-adjusted prices of similar nearby sales and an independent estimate of this month's sale price. The price model is more accurate than the city's (9.2% vs 11.9% error) and never sees the city's values.</p>
               </div>
               <div class="sub-media"><picture><source media="(max-width:600px)" srcset="images/home-mobile.webp?v=3"><img src="images/home-wide.webp?v=3" width="2520" height="936" class="sub-img" alt="Minneapolis Home Assessment Check for 2959 Lincoln St NE: the city value next to what similar homes sold for and the model estimate with a range, and a stamped verdict comparing the two" loading="lazy" decoding="async"></picture></div>
             </div>
@@ -90,27 +113,36 @@
         </article>
 
         <article class="card wide">
-          <h3><a class="title-link" href="https://kennedyjohnson.github.io/will-my-flight-be-delayed/" target="_blank" rel="noopener">Will My Flight Be Delayed?</a></h3>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://kennedyjohnson.github.io/will-my-flight-be-delayed/" target="_blank" rel="noopener">Will My Flight Be Delayed?</a></h3>
+            <a class="repo-link" href="https://github.com/KennedyJohnson/will-my-flight-be-delayed" target="_blank" rel="noopener">Source ↗</a>
+          </div>
           <p class="lead">Enter a US flight number and date to get the chance it arrives 15+ minutes late, with a route map and live weather. A LightGBM model trained on 14M flights picks out delayed flights 74% of the time, versus 62% from a flight's past on-time record alone.</p>
           <picture><source media="(max-width:600px)" srcset="images/flight-mobile.webp?v=3"><img src="images/flight-static.webp?v=3" width="1400" height="1192" class="card-img" alt="Will My Flight Be Delayed? for AA 2919 from DFW to CVG: airport codes on split-flap tiles, the route map and weather, and a 39% chance of arriving 15+ minutes late" loading="lazy" decoding="async"></picture>
         </article>
 
         <article class="card wide">
-          <h3><a class="title-link" href="https://kennedyjohnson.github.io/movie-tv-recommender/" target="_blank" rel="noopener">Movie Recommender</a></h3>
-          <p class="lead">Rate a few movies and get a ranked list of what to watch next. EASE, the winner of my benchmark of eight recommenders on 33.8M MovieLens ratings, ranks relevant movies about 7x better than a standard baseline. The model runs entirely in your browser.</p>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://kennedyjohnson.github.io/movie-tv-recommender/" target="_blank" rel="noopener">Movie Recommender</a></h3>
+            <a class="repo-link" href="https://github.com/KennedyJohnson/movie-tv-recommender" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p class="lead">Rate a few movies and get a ranked list of what to watch next. EASE, winner of my benchmark of eight recommenders on 33.8M MovieLens ratings, ranks relevant movies about 7x better than a standard baseline and runs entirely in your browser.</p>
           <picture><source media="(max-width:600px)" srcset="images/movies-mobile.webp?v=4"><img src="images/movies-static.webp?v=4" width="1100" height="825" class="card-img" alt="Movie Recommender after rating five movies: a ranked grid of movie posters, each pick explained by the titles it is similar to, with genre and year filters" loading="lazy" decoding="async"></picture>
         </article>
 
         <article class="card wide">
-          <h3><a class="title-link" href="https://kennedyjohnson.github.io/social-media-analysis/" target="_blank" rel="noopener">Fourteen Years of Being Fed</a></h3>
-          <p class="lead">I downloaded what Instagram, Reddit, YouTube, Twitter and Snapchat keep on me, 14 years of it, to see how recommendation feeds changed the way people scroll. Attention followed whichever feed did the most picking, long sessions grew right alongside short video, and likes turned into ad profiles. The page shows trends only, with no counts or names.</p>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://kennedyjohnson.github.io/social-media-analysis/" target="_blank" rel="noopener">Fourteen Years of Being Fed</a></h3>
+            <a class="repo-link" href="https://github.com/KennedyJohnson/social-media-analysis" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+          <p class="lead">I downloaded 14 years of what Instagram, Reddit, YouTube, Twitter and Snapchat keep on me to see how recommendation feeds changed the way people scroll. Attention followed whichever feed did the most picking, long sessions grew alongside short video, and likes turned into ad profiles. The page shows trends only, with no counts or names.</p>
           <picture><source media="(max-width:600px)" srcset="images/social-mobile.webp?v=2"><img src="images/social-static.webp?v=2" width="1400" height="650" class="card-img" alt="Chart: long sessions grew with short video. Shares of YouTube likes in runs of 20+ and of liked #shorts videos stay near zero until 2021, then rise together after Shorts launched, with long sessions reaching about a third of likes by 2025" loading="lazy" decoding="async"></picture>
         </article>
       </div>
 
       <noscript>
         <div class="noscript-note">
-          <p><strong>JavaScript is off.</strong> Demo clips stay on their poster images and the weekly page-view count is hidden. Every project link still works:</p>
+          <p><strong>JavaScript is off.</strong> Demo clips stay on their poster images and the page-view total is hidden. Every project link still works:</p>
           <ul class="source-list">
             <li><a href="https://gopher-x-metro.github.io/">Gopher X Metro</a></li>
             <li><a href="https://kennedyjohnson.github.io/metro-transit-delays/">Delay Forecast</a></li>
@@ -133,34 +165,24 @@
 
       <div class="projects-grid">
         <article class="card">
-          <h3><a class="title-link" href="https://kennedyjohnson.github.io/creekside/" target="_blank" rel="noopener">Creekside</a></h3>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://kennedyjohnson.github.io/creekside/" target="_blank" rel="noopener">Creekside</a></h3>
+            <a class="repo-link" href="https://github.com/KennedyJohnson/creekside" target="_blank" rel="noopener">Source ↗</a>
+          </div>
           <p class="lead">A couch co-op pixel puzzle-platformer for two players, where an otter and a red panda work through twelve chapters of teamwork puzzles. Built from scratch for the browser on the Emerald WebGL engine, with procedural pixel art and synthesized chiptune audio.</p>
           <video src="videos/creekside.webm" poster="images/creekside.webp?v=1" class="card-img" muted loop playsinline preload="none" aria-label="Creekside gameplay: in the rainy Thunder Peak chapter, the otter and red panda ride updraft fans up to a key and a lost goat kid, with Bear the dog following"></video>
         </article>
         <article class="card">
-          <h3><a class="title-link" href="https://kennedyjohnson.github.io/rubiks-cube-solver/" target="_blank" rel="noopener">Rubik's Cube Solver</a></h3>
+          <div class="card-head">
+            <h3><a class="title-link" href="https://kennedyjohnson.github.io/rubiks-cube-solver/" target="_blank" rel="noopener">Rubik's Cube Solver</a></h3>
+            <a class="repo-link" href="https://github.com/KennedyJohnson/rubiks-cube-solver" target="_blank" rel="noopener">Source ↗</a>
+          </div>
           <p class="lead">A working Rubik's cube in one HTML file: scramble it, turn it by hand, or let a two-phase search solve it in about 20 moves. Photo input reads a real cube from six pictures, and hovering a turn button lights the layer you're about to move.</p>
           <video src="videos/rubiks.mp4?v=8" poster="images/rubiks-poster.jpg?v=3" class="card-img baked cube" muted loop playsinline preload="none" aria-label="The Rubik's cube solver page: a solved cube is scrambled at random, then turns back to solved move by move with the scramble and solve tapes shown"></video>
         </article>
       </div>
     </section>
 
-    <section id="source">
-      <h2>Source Code</h2>
-      <ul class="source-list">
-        <li><a href="https://github.com/KennedyJohnson/Twin-Cities_Living_Quality_Map" target="_blank" rel="noopener">Twin Cities Living Quality Map</a></li>
-        <li><a href="https://github.com/KennedyJohnson/twin-cities-property-assessment" target="_blank" rel="noopener">Minneapolis Home Assessment Check</a></li>
-        <li><a href="https://github.com/Gopher-X-Metro/gopher-x-metro.github.io" target="_blank" rel="noopener">Gopher X Metro</a></li>
-        <li><a href="https://github.com/KennedyJohnson/home-automation-kit" target="_blank" rel="noopener">Home Automation Kit</a></li>
-        <li><a href="https://github.com/KennedyJohnson/local-llm-optimizations" target="_blank" rel="noopener">Local LLM Optimizations</a></li>
-        <li><a href="https://github.com/KennedyJohnson/metro-transit-delays" target="_blank" rel="noopener">Delay Forecast: Will My Bus Be Late?</a></li>
-        <li><a href="https://github.com/KennedyJohnson/will-my-flight-be-delayed" target="_blank" rel="noopener">Will My Flight Be Delayed?</a></li>
-        <li><a href="https://github.com/KennedyJohnson/movie-tv-recommender" target="_blank" rel="noopener">Movie Recommender</a></li>
-        <li><a href="https://github.com/KennedyJohnson/social-media-analysis" target="_blank" rel="noopener">Fourteen Years of Being Fed</a></li>
-        <li><a href="https://github.com/KennedyJohnson/creekside" target="_blank" rel="noopener">Creekside</a></li>
-        <li><a href="https://github.com/KennedyJohnson/rubiks-cube-solver" target="_blank" rel="noopener">Rubik's Cube Solver</a></li>
-      </ul>
-    </section>
 
   </main>
 
@@ -175,11 +197,17 @@
     </div>
   </footer>
   <script>
-    // Weekly Gopher X Metro traffic, written by the analytics workflow.
+    // Total Gopher X Metro traffic, written by the analytics workflow.
     fetch('data/analytics.json').then((r) => r.ok && r.json()).then((d) => {
       if (!d || !d.page_views) return;
       const el = document.getElementById('gopher-stat');
-      el.textContent = d.page_views.toLocaleString() + ' page views in the past week';
+      let text = d.page_views.toLocaleString() + ' page views';
+      if (d.visits) text += ' from ' + d.visits.toLocaleString() + ' visits';
+      if (d.since) {
+        const since = new Date(d.since + 'T00:00:00');
+        text += ' since ' + since.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+      }
+      el.textContent = text;
       el.hidden = false;
     }).catch(() => {});
     // Demo clips: play only while on screen; with reduced motion, show controls instead.

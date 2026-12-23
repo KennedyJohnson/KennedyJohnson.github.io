@@ -1,9 +1,15 @@
 name: Update Gopher X Metro analytics
 
-# Weekly: pull last-7-days page views from Cloudflare Web Analytics into docs/data/analytics.json.
+# Weekly (and when this workflow changes): write total page views and visits from
+# Cloudflare Web Analytics into docs/data/analytics.json.
 on:
   schedule:
     - cron: "0 13 * * 0"
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/analytics.py
+      - .github/workflows/analytics.yml
   workflow_dispatch:
 
 permissions:

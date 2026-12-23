@@ -54,15 +54,15 @@
 \vspace{3pt}
 \Role{Business Intelligence Intern}{Summer 2024}
 \begin{itemize}
-  \item Built automated monitoring (Snowflake, SQL, AWS, Python) for a production predictive model used by hundreds of attorneys, catching model failures early
+  \item Built automated monitoring (Snowflake, SQL, AWS, Python) for a model used by hundreds of attorneys
 \end{itemize}
 
 \vspace{5pt}
 \Org{University of Minnesota -- Twin Cities}{Minneapolis, MN}
 \Role{Teaching Assistant, Computer Systems \& Linear Algebra}{Fall 2023 -- Spring 2024}
 \begin{itemize}
-  \item Led weekly lab sections for 40+ students in Intro to Computer Systems, teaching C and assembly-level computation
-  \item Led a weekly Linear Algebra discussion section for 40 students, teaching core concepts with NumPy-based computation and visualization
+  \item Led weekly labs for 40+ students in Intro to Computer Systems, teaching C and assembly computation
+  \item Taught weekly Linear Algebra discussions to 40 students with NumPy-based computation and visualization
 \end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -70,19 +70,21 @@
 
 \Project{Gopher X Metro + Delay Forecast}{https://gopher-x-metro.github.io/}{2024, 2026}
 \begin{itemize}
-  \item Co-built a live map of U of M campus buses and Metro Transit buses and light rail, then revived it in 2026 as a free static site with no API keys
-  \item Added daily-retrained LightGBM models (live-feed history + weather) that predict each departure's chance of running 5+ minutes late, in the browser
+  \item Co-built a live map of U of M and Metro Transit buses and light rail, revived in 2026 with no paid services
+  \item Added daily-retrained LightGBM models (live-feed history + weather) for \href{https://kennedyjohnson.github.io/metro-transit-delays/}{Delay Forecast}, predicting each departure's chance of running 5+ minutes late in the browser
 \end{itemize}
 \vspace{3pt}
 \Project{Will My Flight Be Delayed?}{https://kennedyjohnson.github.io/will-my-flight-be-delayed/}{2026}
 \begin{itemize}
-  \item Trained a LightGBM model on 7M US flights that catches 73\% of 15+ minute arrival delays (vs.\ 62\% from on-time history alone), served with a route map and live weather
+  \item Trained a LightGBM model on 14M US flights that picks out delayed flights 74\% of the time, versus 62\% from a flight's past on-time record alone; served with a route map and live weather
 \end{itemize}
 \vspace{3pt}
 \Project{Twin Cities Living Quality Map}{https://twin-cities-living-quality-map.ken-j.workers.dev/}{2026}
 \begin{itemize}
-  \item Combined data from 6 public sources (city, Census, CDC, MnDOT, OSM) into a weighted score for each neighborhood, shown on a Next.js map with address search and trends
+  \item Combined 8 public data sources (city, Census, CDC, MnDOT, FEMA, Zillow, OSM, Nominatim) into 0--100 scores for 28 Minneapolis and St.\ Paul districts, refreshed monthly on a Next.js map with address search
 \end{itemize}
+\vspace{3pt}
+\textit{More projects:} \href{https://github.com/KennedyJohnson/home-automation-kit}{Home Automation Kit}, \href{https://github.com/KennedyJohnson/local-llm-optimizations}{Local LLM Optimizations}, \href{https://kennedyjohnson.github.io/twin-cities-property-assessment/}{Minneapolis Home Assessment Check}, \href{https://kennedyjohnson.github.io/movie-tv-recommender/}{Movie Recommender}, \href{https://kennedyjohnson.github.io/social-media-analysis/}{Fourteen Years of Being Fed}, \href{https://kennedyjohnson.github.io/creekside/}{Creekside}, \href{https://kennedyjohnson.github.io/rubiks-cube-solver/}{Rubik's Cube Solver}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \NewPart{Education}
@@ -98,9 +100,9 @@
 
 \begin{tabular}{@{}l l@{}}
   \textbf{Languages}    & Python, SQL \\
-  \textbf{ML \& Data}   & scikit-learn, PySpark, Pandas, NumPy, RAG / Vector Search, Databricks Agent Framework \\
+  \textbf{ML \& Data}   & scikit-learn, LightGBM, PySpark, Pandas, NumPy, RAG, Vector Search, Databricks Agents \\
   \textbf{Platforms}    & Databricks (Unity Catalog, Jobs, Apps), Snowflake, AWS (Lambda, EventBridge, SNS, S3, IAM) \\
-  \textbf{Tools \& Web} & Git/GitHub, GitHub Actions, Next.js, Streamlit \\
+  \textbf{Tools \& Web} & Git/GitHub, GitHub Actions, Next.js, Cloudflare Workers, Streamlit \\
 \end{tabular}
 
 \end{document}
