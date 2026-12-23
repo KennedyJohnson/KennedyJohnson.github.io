@@ -202,7 +202,6 @@
       if (!d || !d.page_views) return;
       const el = document.getElementById('gopher-stat');
       let text = d.page_views.toLocaleString() + ' page views';
-      if (d.visits) text += ' from ' + d.visits.toLocaleString() + ' visits';
       if (d.since) {
         const since = new Date(d.since + 'T00:00:00');
         text += ' since ' + since.toLocaleString('en-US', { month: 'short', year: 'numeric' });

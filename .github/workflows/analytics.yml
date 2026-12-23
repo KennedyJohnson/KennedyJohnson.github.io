@@ -1,6 +1,6 @@
 name: Update Gopher X Metro analytics
 
-# Weekly (and when this workflow changes): write total page views and visits from
+# Weekly (and when this workflow changes): write total page views from
 # Cloudflare Web Analytics into docs/data/analytics.json.
 on:
   schedule:

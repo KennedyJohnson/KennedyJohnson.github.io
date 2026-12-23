@@ -1,4 +1,4 @@
-"""Fetch total Cloudflare Web Analytics page views and visits for Gopher X Metro -> docs/data/analytics.json."""
+"""Fetch total Cloudflare Web Analytics page views for Gopher X Metro -> docs/data/analytics.json."""
 import json, os, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -15,12 +15,11 @@ query($acct: String!, $tag: String!, $start: Time!, $end: Time!) {
     rumPageloadEventsAdaptiveGroups(limit: 1,
       filter: {siteTag: $tag, datetime_geq: $start, datetime_lt: $end, bot: 0}) {
       count
-      sum { visits }
     }
   } }
 }"""
 
-def totals(start, end):
+def page_views(start, end):
     req = urllib.request.Request(
         "https://api.cloudflare.com/client/v4/graphql",
         data=json.dumps({"query": QUERY, "variables": {
@@ -33,22 +32,19 @@ def totals(start, end):
     if body.get("errors"):
         raise SystemExit(f"Cloudflare API error: {body['errors']}")
     groups = body["data"]["viewer"]["accounts"][0]["rumPageloadEventsAdaptiveGroups"]
-    g = groups[0] if groups else {"count": 0, "sum": {"visits": 0}}
-    return g["count"], g["sum"]["visits"]
+    return groups[0]["count"] if groups else 0
 
 now = datetime.now(timezone.utc).replace(microsecond=0)
-views = visits = 0
+views = 0
 start = SINCE
 while start < now:
     stop = min(start + CHUNK, now)
-    v, s = totals(start, stop)
-    views += v
-    visits += s
+    views += page_views(start, stop)
     start = stop
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w") as f:
-    json.dump({"page_views": views, "visits": visits,
+    json.dump({"page_views": views,
                "since": SINCE.date().isoformat(), "updated": now.date().isoformat()}, f, indent=2)
     f.write("\n")
-print(f"{views} page views, {visits} visits since {SINCE.date()}")
+print(f"{views} page views since {SINCE.date()}")
