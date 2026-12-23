@@ -205,6 +205,7 @@ h2{
 }
 
 .card p.lead{margin-bottom:1.25rem;font-size:1.1rem}
+.card p.stat{font-family:"Newsreader",serif;font-style:italic;font-size:.95rem;opacity:.8;margin:-.5rem 0 1rem}
 
 /* width/height attributes reserve space; height:auto stops them stretching images */
 img{max-width:100%;height:auto}
@@ -226,7 +227,12 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
   padding-top:1rem;
   border-top:1px solid var(--border);
 }
-.card .sub h4{margin:0 0 .5rem;font-size:1.05rem}
+.card .sub h4{margin:0;font-size:1.05rem}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap;margin-bottom:1rem}
+.card-head h3{margin:0}
+.card .sub .card-head{margin-bottom:.5rem}
+.repo-link{margin-left:auto;font-style:italic;font-size:.85rem;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(138,180,248,.45);text-underline-offset:3px;white-space:nowrap}
+.repo-link:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .card .sub-body{display:grid;grid-template-columns:1fr;gap:.75rem}
 .card .sub-text p{margin:0 0 .9rem}
 .card .sub-img{display:block;width:100%;height:auto;max-width:700px;margin:0 auto;border-radius:8px;border:1px solid rgba(128,128,128,.25);background:#141414}
