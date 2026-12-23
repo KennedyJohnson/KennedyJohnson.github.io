@@ -7,16 +7,18 @@ url(), then:
   1. local assets exist (cache-buster query strings ignored);
   2. every external link answers (HEAD, falling back to GET);
   3. every project link on the portfolio appears in the profile README and
-     every project link in the profile README appears on the portfolio.
+     every project link in the profile README appears on the portfolio;
+  4. every project card title link appears in resume/Kennedy_Johnson_Resume.tex
+     and every project link in the resume appears on the portfolio.
 
 Stdlib only, no build step. Run it from anywhere:
 
     python3 scripts/check_sync.py
-    python3 scripts/check_sync.py --offline                  # local assets + profile only
+    python3 scripts/check_sync.py --offline                  # local assets, profile and resume only
     python3 scripts/check_sync.py --profile ../KennedyJohnson/README.md
 
-Exit status is 0 when everything passes, 1 when a link is broken or the two
-project lists disagree. Hosts known to block bots are reported as warnings.
+Exit status is 0 when everything passes, 1 when a link is broken or a project
+list disagrees. Hosts known to block bots are reported as warnings.
 """
 import argparse
 import os
@@ -35,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 INDEX = DOCS / "index.html"
 STYLES = DOCS / "styles.css"
+RESUME_TEX = ROOT / "resume" / "Kennedy_Johnson_Resume.tex"
 DEFAULT_PROFILE = Path.home() / "Documents" / "Github" / "KennedyJohnson" / "README.md"
 REPORT = ROOT / "sync_report.md"
 
@@ -109,6 +112,19 @@ class Links(HTMLParser):
     def handle_data(self, data):
         if self._in_style:
             self._style_text.append(data)
+
+
+class CardLinks(HTMLParser):
+    """Live-site or repo URL of each project card title (h3/h4 a.title-link)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and "title-link" in (attrs.get("class") or "").split() and attrs.get("href"):
+            self.urls.append(attrs["href"].strip())
 
 
 def css_urls(text):
@@ -264,7 +280,28 @@ def main():
         problems.append(f"could not read the profile README at {args.profile}")
         print(f"profile README:   not found at {args.profile}")
 
-    # 5. Summary.
+    # 5. Résumé project sync (every card is linked in the .tex, no stale links).
+    if RESUME_TEX.exists():
+        cards = CardLinks()
+        cards.feed(INDEX.read_text())
+        tex = RESUME_TEX.read_text()
+        probe = re.findall(r"\\href\{([^}]+)\}|\\Project\{[^}]*\}\{([^}]+)\}", tex)
+        resume_projects = project_links([(a or b, None) for a, b in probe])
+        card_projects = project_links([(u, None) for u in cards.urls])
+        missing_resume = sorted(set(card_projects) - set(resume_projects))
+        stale_resume = sorted(set(resume_projects) - set(portfolio_projects))
+        for key in missing_resume:
+            problems.append(f"project on the portfolio but not linked in the resume: {card_projects[key]} "
+                            f"(update {RESUME_TEX.relative_to(ROOT)}, rebuild the PDF, copy it to docs/)")
+        for key in stale_resume:
+            problems.append(f"project link in the resume but not on the portfolio: {resume_projects[key]}")
+        print(f"resume projects:  {len(card_projects)} cards, {len(missing_resume)} missing from the resume, "
+              f"{len(stale_resume)} stale")
+    else:
+        problems.append(f"could not read the resume source at {RESUME_TEX.relative_to(ROOT)}")
+        print("resume projects:  source not found")
+
+    # 6. Summary.
     for w in warnings:
         print(f"warning: {w}")
     for p in problems:

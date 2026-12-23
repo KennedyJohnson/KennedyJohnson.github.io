@@ -39,14 +39,6 @@
   src: url(fonts/newsreader-400.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/newsreader-400.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 :root{
   --bg:#000;
@@ -171,13 +163,6 @@ h2{
 /* Project cards */
 #projects{margin:2.5rem 0 3rem}
 
-#projects h2{
-  font-size:2rem;
-  font-weight:700;
-  margin-bottom:2.5rem;
-  letter-spacing:-.5px;
-}
-
 .projects-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
@@ -220,8 +205,6 @@ h2{
 }
 
 .card p.lead{margin-bottom:1.25rem;font-size:1.1rem}
-
-.card p.stat{font-family:"Newsreader",serif;font-style:italic;font-size:.95rem;opacity:.8;margin:-.5rem 0 1rem}
 
 /* width/height attributes reserve space; height:auto stops them stretching images */
 img{max-width:100%;height:auto}
@@ -316,8 +299,12 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
     margin-right:auto;
   }
 
-  .projects-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr;gap:1.5rem}
+  #projects{margin:1.5rem 0 2rem}
+  section{margin-bottom:2rem}
+  .card{padding:1.25rem}
   .card h3{font-size:1.4rem}
+  .card p.lead{font-size:1.05rem}
 
   video.card-img:not(.portrait):not(.cube){object-position:center;aspect-ratio:4/3}
 
