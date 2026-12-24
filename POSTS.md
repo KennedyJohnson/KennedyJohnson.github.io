@@ -8,11 +8,12 @@ project's README/backtest before posting.
 - **Will My Flight Be Delayed?** — probability, drivers, live scorecard.
 - **Gopher X Metro** — live campus + Metro map, nearby departures, planner.
 
-## Next: Minneapolis Home Assessment Check
+## Next: Twin Cities Home Assessment Check
 
 **Hook:** “I checked my city's property assessments against what similar homes
-actually sold for. The city's typical error was 11.9%; an independent model got
-to 9.2%. The more interesting part was where the gap concentrates.”
+actually sold for. In the Minneapolis single-family backtest the city's typical
+error was 11.8%; an independent model got to 8.4%. The site now covers houses,
+duplexes and condos in both Minneapolis and Saint Paul.”
 
 Carousel:
 
@@ -21,7 +22,7 @@ Carousel:
 3. The method: comparable sales, time adjustment, gradient-boosted estimate,
    conformal ranges; model never sees the city's values.
 4. Backtest: trained before each January 2 valuation date, scored on later
-   sales — 9.2% vs 11.9% typical error (2026); 90% range covers ~90%.
+   sales — 8.4% vs 11.8% typical error (2026 Minneapolis houses); 90% range covers ~90%.
 5. Fairness: ratio study by price tier, not one citywide average.
 6. The live tool + what I'd do next (condition data, appeal workflow).
 
