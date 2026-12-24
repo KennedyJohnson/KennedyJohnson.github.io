@@ -215,9 +215,14 @@
     const tryPlay = (v) => {
       v.muted = true;
       const p = v.play();
-      if (p) p.catch(() => { v.controls = true; });
+      if (p) p.catch((e) => { if (e.name !== 'AbortError') v.controls = true; });
     };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Hide controls again once a clip is actually playing (after a blocked or aborted autoplay attempt).
+    clips.forEach((v) => v.addEventListener('playing', () => {
+      if (!reducedMotion) v.controls = false;
+    }));
+    if (reducedMotion) {
       clips.forEach((v) => { v.controls = true; });
     } else {
       const io = new IntersectionObserver((entries) => {
