@@ -218,20 +218,27 @@
     }).catch(() => {});
     // Demo clips: play only while on screen; with reduced motion, show controls instead.
     const clips = document.querySelectorAll('video.card-img, video.sub-img');
-    // Visible pause/play control for every looping demo clip (WCAG 2.2.2).
-    clips.forEach((v) => {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Visible pause/play control for every looping demo clip (WCAG 2.2.2). With reduced motion,
+    // native controls are shown instead and the clip never autoplays.
+    if (!reducedMotion) clips.forEach((v) => {
       const wrap = document.createElement('div');
       wrap.className = 'media-wrap';
       v.parentNode.insertBefore(wrap, v);
       wrap.appendChild(v);
       const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'video-toggle'; btn.textContent = 'Pause';
-      btn.setAttribute('aria-label', 'Pause demo video');
+      btn.type = 'button'; btn.className = 'video-toggle';
+      const sync = () => {
+        const paused = v.paused;
+        btn.textContent = paused ? 'Play' : 'Pause';
+        btn.setAttribute('aria-label', paused ? 'Play demo video' : 'Pause demo video');
+      };
       btn.addEventListener('click', () => {
         if (v.paused) { v.play().catch(() => {}); } else { v.pause(); }
       });
-      v.addEventListener('play', () => { btn.textContent = 'Pause'; btn.setAttribute('aria-label', 'Pause demo video'); });
-      v.addEventListener('pause', () => { btn.textContent = 'Play'; btn.setAttribute('aria-label', 'Play demo video'); });
+      v.addEventListener('play', sync);
+      v.addEventListener('pause', sync);
+      sync();
       wrap.appendChild(btn);
     });
     // Some mobile browsers (e.g. iOS Low Power Mode) block autoplay; fall back to tap-to-play.
@@ -240,7 +247,6 @@
       const p = v.play();
       if (p) p.catch((e) => { if (e.name !== 'AbortError') v.controls = true; });
     };
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Hide controls again once a clip is actually playing (after a blocked or aborted autoplay attempt).
     clips.forEach((v) => v.addEventListener('playing', () => {
       if (!reducedMotion) v.controls = false;
