@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -12,12 +12,19 @@
   <meta property="og:image" content="https://kennedyjohnson.github.io/images/og-card.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ken Johnson portfolio page with project cards and demo videos" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ken Johnson — Data Engineer &amp; MS Analytics Student" />
+  <meta name="twitter:description" content="Data Engineer at Travelers Insurance, MS Analytics at Georgia Tech. Portfolio of data engineering and machine learning projects." />
+  <meta name="twitter:image" content="https://kennedyjohnson.github.io/images/og-card.jpg" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Ken Johnson","url":"https://kennedyjohnson.github.io/","jobTitle":"Associate Data Engineer","worksFor":{"@type":"Organization","name":"Travelers Insurance"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Georgia Institute of Technology"},"image":"https://kennedyjohnson.github.io/images/headshot-680.webp","sameAs":["https://github.com/KennedyJohnson","https://www.linkedin.com/in/kennedy-ken-johnson/"]}}
+  </script>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=60">
+  <link rel="stylesheet" href="styles.css?v=61">
 </head>
 <body>
   <header class="site-header">
@@ -117,17 +124,17 @@
             <h3><a class="title-link" href="https://kennedyjohnson.github.io/will-my-flight-be-delayed/" target="_blank" rel="noopener">Will My Flight Be Delayed?</a></h3>
             <a class="repo-link" href="https://github.com/KennedyJohnson/will-my-flight-be-delayed" target="_blank" rel="noopener">Source ↗</a>
           </div>
-          <p class="lead">Enter a US flight number and date to get the chance it arrives 15+ minutes late, with a route map and live weather. A LightGBM model trained on 14M flights picks out delayed flights 74% of the time, versus 62% from a flight's past on-time record alone.</p>
+          <p class="lead">Enter a US flight number and date to get the chance it arrives 15+ minutes late, with a route map and live weather. On two months of flights it never saw, a LightGBM model trained on 14M flights separated delayed from on-time flights with an AUC of 0.74, versus 0.62 from a flight's past on-time record alone.</p>
           <picture><source media="(max-width:600px)" srcset="images/flight-mobile.webp?v=3"><img src="images/flight-static.webp?v=3" width="1400" height="1192" class="card-img" alt="Will My Flight Be Delayed? for AA 2919 from DFW to CVG: airport codes on split-flap tiles, the route map and weather, and a 39% chance of arriving 15+ minutes late" loading="lazy" decoding="async"></picture>
         </article>
 
         <article class="card wide">
           <div class="card-head">
-            <h3><a class="title-link" href="https://kennedyjohnson.github.io/movie-tv-recommender/" target="_blank" rel="noopener">Movie Recommender</a></h3>
+            <h3><a class="title-link" href="https://kennedyjohnson.github.io/movie-tv-recommender/" target="_blank" rel="noopener">Movie &amp; TV Recommender</a></h3>
             <a class="repo-link" href="https://github.com/KennedyJohnson/movie-tv-recommender" target="_blank" rel="noopener">Source ↗</a>
           </div>
-          <p class="lead">Rate a few movies and get a ranked list of what to watch next. EASE, winner of my benchmark of eight recommenders on 33.8M MovieLens ratings, ranks relevant movies about 7x better than a standard baseline and runs entirely in your browser.</p>
-          <picture><source media="(max-width:600px)" srcset="images/movies-mobile.webp?v=4"><img src="images/movies-static.webp?v=4" width="1100" height="825" class="card-img" alt="Movie Recommender after rating five movies: a ranked grid of movie posters, each pick explained by the titles it is similar to, with genre and year filters" loading="lazy" decoding="async"></picture>
+          <p class="lead">Rate a few movies and TV shows and get a ranked watch list. EASE, winner of my benchmark of eight recommenders on 33.8M MovieLens ratings, ranks relevant titles about 7x better than a standard baseline and runs entirely in your browser. It grew out of my <a href="DSCI%204093%20Presentation.pdf" target="_blank" rel="noopener">DSCI-4093 capstone</a>.</p>
+          <picture><source media="(max-width:600px)" srcset="images/movies-mobile.webp?v=4"><img src="images/movies-static.webp?v=4" width="1100" height="825" class="card-img" alt="Movie &amp; TV Recommender after rating five titles: a ranked grid of posters, each pick explained by the titles it is similar to, with genre and year filters" loading="lazy" decoding="async"></picture>
         </article>
 
         <article class="card wide">
@@ -135,7 +142,7 @@
             <h3><a class="title-link" href="https://kennedyjohnson.github.io/social-media-analysis/" target="_blank" rel="noopener">Fourteen Years of Being Fed</a></h3>
             <a class="repo-link" href="https://github.com/KennedyJohnson/social-media-analysis" target="_blank" rel="noopener">Source ↗</a>
           </div>
-          <p class="lead">I downloaded 14 years of what Instagram, Reddit, YouTube, Twitter and Snapchat keep on me to see how recommendation feeds changed the way people scroll. Attention followed whichever feed did the most picking, long sessions grew alongside short video, and likes turned into ad profiles. The page shows trends only, with no counts or names.</p>
+          <p class="lead">I downloaded 14 years of my Instagram, Reddit, YouTube and X archives to see how recommendation feeds changed the way people scroll. Attention followed whichever feed did the most picking, long sessions grew alongside short video, and likes turned into ad profiles. The page shows trends only, with no counts or names.</p>
           <picture><source media="(max-width:600px)" srcset="images/social-mobile.webp?v=2"><img src="images/social-static.webp?v=2" width="1400" height="650" class="card-img" alt="Chart: long sessions grew with short video. Shares of YouTube likes in runs of 20+ and of liked #shorts videos stay near zero until 2021, then rise together after Shorts launched, with long sessions reaching about a third of likes by 2025" loading="lazy" decoding="async"></picture>
         </article>
       </div>
@@ -151,7 +158,7 @@
             <li><a href="https://twin-cities-living-quality-map.ken-j.workers.dev/">Twin Cities Living Quality Map</a></li>
             <li><a href="https://kennedyjohnson.github.io/twin-cities-property-assessment/">Twin Cities Home Assessment Check</a></li>
             <li><a href="https://kennedyjohnson.github.io/will-my-flight-be-delayed/">Will My Flight Be Delayed?</a></li>
-            <li><a href="https://kennedyjohnson.github.io/movie-tv-recommender/">Movie Recommender</a></li>
+            <li><a href="https://kennedyjohnson.github.io/movie-tv-recommender/">Movie &amp; TV Recommender</a></li>
             <li><a href="https://kennedyjohnson.github.io/social-media-analysis/">Fourteen Years of Being Fed</a></li>
             <li><a href="https://kennedyjohnson.github.io/creekside/">Creekside</a></li>
             <li><a href="https://kennedyjohnson.github.io/rubiks-cube-solver/">Rubik's Cube Solver</a></li>
@@ -211,6 +218,22 @@
     }).catch(() => {});
     // Demo clips: play only while on screen; with reduced motion, show controls instead.
     const clips = document.querySelectorAll('video.card-img, video.sub-img');
+    // Visible pause/play control for every looping demo clip (WCAG 2.2.2).
+    clips.forEach((v) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'media-wrap';
+      v.parentNode.insertBefore(wrap, v);
+      wrap.appendChild(v);
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'video-toggle'; btn.textContent = 'Pause';
+      btn.setAttribute('aria-label', 'Pause demo video');
+      btn.addEventListener('click', () => {
+        if (v.paused) { v.play().catch(() => {}); } else { v.pause(); }
+      });
+      v.addEventListener('play', () => { btn.textContent = 'Pause'; btn.setAttribute('aria-label', 'Pause demo video'); });
+      v.addEventListener('pause', () => { btn.textContent = 'Play'; btn.setAttribute('aria-label', 'Play demo video'); });
+      wrap.appendChild(btn);
+    });
     // Some mobile browsers (e.g. iOS Low Power Mode) block autoplay; fall back to tap-to-play.
     const tryPlay = (v) => {
       v.muted = true;

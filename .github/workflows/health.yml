@@ -44,12 +44,28 @@ jobs:
       - uses: actions/github-script@v9
         with:
           script: |
-            await github.rest.issues.create({
-              ...context.repo,
-              title: `Portfolio health check failed (${new Date().toISOString().slice(0,10)})`,
-              body: `A site is down, stale, or has broken links. Details in the run log:\n${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
-              labels: ['stale-data'],
-            });
+            const title = 'Portfolio health check failed';
+            const body = `A site is down, stale, or has broken links. Details in the run log:\n${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const open = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'stale-data', per_page: 50 });
+            const existing = open.data.find((i) => i.title.startsWith(title));
+            if (existing) await github.rest.issues.createComment({ ...context.repo, issue_number: existing.number, body });
+            else await github.rest.issues.create({ ...context.repo, title, body, labels: ['stale-data'] });
+
+  alert-on-success:
+    needs: health
+    if: success()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const open = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'stale-data', per_page: 50 });
+            for (const issue of open.data.filter((i) => i.title.startsWith('Portfolio health check failed'))) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: `Recovered: health check passed.\n\nRun: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}` });
+              await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
+            }
 
   # This repo rarely gets commits; stop GitHub disabling the cron after 60 days.
   keepalive:
