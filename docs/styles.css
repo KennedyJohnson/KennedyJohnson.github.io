@@ -328,14 +328,13 @@ video.card-img.portrait{aspect-ratio:430/860;width:auto;max-width:100%;height:mi
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Rubik's cube card video: portrait clip, sized to its content and centered.
+/* Rubik's cube card video: square clip, sized to its content and centered.
    Declared last so it wins over the responsive video rules above. */
 video.card-img.cube{
   display:block;
-  width:auto;
-  max-width:100%;
-  height:min(620px,80vh);
-  aspect-ratio:1020/1104;
+  width:min(100%,620px);
+  height:auto;
+  aspect-ratio:1/1;
   margin:16px auto;
   object-fit:contain;
   object-position:center;
